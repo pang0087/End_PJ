@@ -4,8 +4,37 @@
   justify-content: center;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 16px;
+  margin-top: 18px;
 }
-.pagination:empty { display: none; }
-.pagination button { min-width: 42px; padding: 8px 12px; }
-.pagination [aria-current] { background: #0f766e; color: white; }
+
+.pagination:empty {
+  display: none;
+}
+
+.pagination .btn {
+  min-width: 42px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #33475c;
+  border: 1px solid #dbe4ee;
+  box-shadow: none;
+}
+
+.pagination .btn:hover:not(:disabled) {
+  border-color: #7fd4cb;
+  background: #f0fdfa;
+  color: #0f766e;
+}
+
+.pagination [aria-current] {
+  background: linear-gradient(135deg, #14b8a6, #0ea5e9);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 8px 18px -10px rgba(13, 148, 136, 0.65);
+}
+
+.pagination [aria-current]:hover:not(:disabled) {
+  background: linear-gradient(135deg, #14b8a6, #0ea5e9);
+  color: #ffffff;
+}

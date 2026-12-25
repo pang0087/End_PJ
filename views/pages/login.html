@@ -1,124 +1,156 @@
     <section id="auth-view" class="auth-container">
-      <div class="card">
-        <div class="card-header">
-          <div class="logo-badge">MHCI</div>
-          <h1>Mental Health Check-in</h1>
-          <p class="subtitle">ระบบประเมินความเสี่ยงด้านสุขภาพจิตและจัดการเคส</p>
+      <div class="auth-card">
+        <aside class="auth-hero" aria-hidden="true">
+          <div class="auth-hero-brand">
+            <span class="logo-badge" style="margin-bottom: 0">MHCI</span>
+            Mental Health Check-in
+          </div>
+          <div>
+            <h2>ดูแลใจ<br /><span>ตรวจพบเร็ว ดูแลต่อเนื่อง</span></h2>
+            <p>ระบบประเมินความเสี่ยงด้านสุขภาพจิตและจัดสรรเคสให้เจ้าหน้าที่อย่างรวดเร็ว</p>
+          </div>
+          <ul class="auth-features">
+            <li>
+              <div>
+                แบบประเมิน 5 ข้อ ใช้เวลาน้อยกว่า 2 นาที
+                <small>รู้ระดับความเสี่ยงและแนวทางดูแลทันที</small>
+              </div>
+            </li>
+            <li>
+              <div>
+                จัดสรรเคสอัตโนมัติตามความเร่งด่วน
+                <small>กลุ่ม A ด่วน · กลุ่ม B · กลุ่ม C</small>
+              </div>
+            </li>
+            <li>
+              <div>
+                ติดตามสถานะได้แบบเรียลไทม์
+                <small>อัปเดตผู้รับผิดชอบและความคืบหน้าทันที</small>
+              </div>
+            </li>
+          </ul>
+        </aside>
+
+        <div class="auth-panel">
+          <div class="card-header">
+            <h1>ยินดีต้อนรับ</h1>
+            <p class="subtitle">เข้าสู่ระบบเพื่อเริ่มประเมินหรือจัดการเคสดูแล</p>
+          </div>
+
+          <div class="tabs" role="tablist">
+            <button id="tab-login" class="tab active" type="button" role="tab" aria-selected="true">
+              เข้าสู่ระบบ
+            </button>
+            <button id="tab-register" class="tab" type="button" role="tab" aria-selected="false">
+              สมัครผู้ใช้ทั่วไป
+            </button>
+          </div>
+
+          <div id="auth-alert" class="alert hidden" role="alert"></div>
+
+          <!-- Login Form -->
+          <form id="login-form" class="form">
+            <div class="field">
+              <label for="login-username">ชื่อผู้ใช้ (Username)</label>
+              <input
+                id="login-username"
+                name="username"
+                type="text"
+                autocomplete="username"
+                placeholder="เช่น usertest, staff02 หรือ citizen01"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label for="login-password">รหัสผ่าน (Password)</label>
+              <input
+                id="login-password"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                placeholder="กรอกรหัสผ่าน"
+                required
+              />
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="login-submit">
+              เข้าสู่ระบบ
+            </button>
+
+            <div class="demo-stack">
+              <div class="demo-box">
+                <div class="demo-info">
+                  <span class="demo-label">ผู้ดูแลระบบ (Coordinator):</span>
+                  <span><code>usertest</code> / <code>usertest123</code></span>
+                </div>
+                <button type="button" id="fill-staff-btn" class="btn btn-ghost btn-sm">
+                  กรอก usertest
+                </button>
+              </div>
+              <div class="demo-box">
+                <div class="demo-info">
+                  <span class="demo-label">เจ้าหน้าที่ทั่วไป (Staff):</span>
+                  <span><code>staff02</code> / <code>staff123</code></span>
+                </div>
+                <button type="button" id="fill-staff02-btn" class="btn btn-ghost btn-sm">
+                  กรอก staff02
+                </button>
+              </div>
+              <div class="demo-box">
+                <div class="demo-info">
+                  <span class="demo-label">ผู้ใช้ทั่วไป (ทำแบบประเมิน):</span>
+                  <span><code>citizen01</code> / <code>user123</code></span>
+                </div>
+                <button type="button" id="fill-citizen-btn" class="btn btn-ghost btn-sm">
+                  กรอก citizen01
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Register Form -->
+          <form id="register-form" class="form hidden">
+            <div class="field">
+              <label for="reg-username">ชื่อผู้ใช้ (Username)</label>
+              <input
+                id="reg-username"
+                name="username"
+                type="text"
+                autocomplete="username"
+                placeholder="อย่างน้อย 3 ตัวอักษร"
+                minlength="3"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label for="reg-display-name">ชื่อ-นามสกุล (Display Name)</label>
+              <input
+                id="reg-display-name"
+                name="displayName"
+                type="text"
+                placeholder="เช่น สมชาย ใจดี"
+              />
+            </div>
+
+            <div class="field">
+              <label for="reg-password">รหัสผ่าน (Password)</label>
+              <input
+                id="reg-password"
+                name="password"
+                type="password"
+                autocomplete="new-password"
+                placeholder="อย่างน้อย 6 ตัวอักษร"
+                minlength="6"
+                required
+              />
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="register-submit">
+              สมัครสมาชิกผู้ใช้ทั่วไป
+            </button>
+          </form>
         </div>
-
-        <div class="tabs" role="tablist">
-          <button id="tab-login" class="tab active" type="button" role="tab" aria-selected="true">
-            เข้าสู่ระบบ
-          </button>
-          <button id="tab-register" class="tab" type="button" role="tab" aria-selected="false">
-            สมัครผู้ใช้ทั่วไป
-          </button>
-        </div>
-
-        <div id="auth-alert" class="alert hidden" role="alert"></div>
-
-        <!-- Login Form -->
-        <form id="login-form" class="form">
-          <div class="field">
-            <label for="login-username">ชื่อผู้ใช้ (Username)</label>
-            <input
-              id="login-username"
-              name="username"
-              type="text"
-              autocomplete="username"
-              placeholder="เช่น usertest, staff02 หรือ citizen01"
-              required
-            />
-          </div>
-
-          <div class="field">
-            <label for="login-password">รหัสผ่าน (Password)</label>
-            <input
-              id="login-password"
-              name="password"
-              type="password"
-              autocomplete="current-password"
-              placeholder="กรอกรหัสผ่าน"
-              required
-            />
-          </div>
-
-          <button type="submit" class="btn btn-primary" id="login-submit">
-            เข้าสู่ระบบ
-          </button>
-
-          <div class="demo-stack">
-            <div class="demo-box">
-              <div class="demo-info">
-                <span class="demo-label">ผู้ดูแลระบบ (Coordinator):</span>
-                <code>usertest</code> / <code>usertest123</code>
-              </div>
-              <button type="button" id="fill-staff-btn" class="btn btn-ghost">
-                กรอก usertest
-              </button>
-            </div>
-            <div class="demo-box">
-              <div class="demo-info">
-                <span class="demo-label">เจ้าหน้าที่ทั่วไป (Staff):</span>
-                <code>staff02</code> / <code>staff123</code>
-              </div>
-              <button type="button" id="fill-staff02-btn" class="btn btn-ghost">
-                กรอก staff02
-              </button>
-            </div>
-            <div class="demo-box">
-              <div class="demo-info">
-                <span class="demo-label">ผู้ใช้ทั่วไป (ทำแบบประเมิน):</span>
-                <code>citizen01</code> / <code>user123</code>
-              </div>
-              <button type="button" id="fill-citizen-btn" class="btn btn-ghost">
-                กรอก citizen01
-              </button>
-            </div>
-          </div>
-        </form>
-
-        <!-- Register Form -->
-        <form id="register-form" class="form hidden">
-          <div class="field">
-            <label for="reg-username">ชื่อผู้ใช้ (Username)</label>
-            <input
-              id="reg-username"
-              name="username"
-              type="text"
-              autocomplete="username"
-              placeholder="อย่างน้อย 3 ตัวอักษร"
-              minlength="3"
-              required
-            />
-          </div>
-
-          <div class="field">
-            <label for="reg-display-name">ชื่อ-นามสกุล (Display Name)</label>
-            <input
-              id="reg-display-name"
-              name="displayName"
-              type="text"
-              placeholder="เช่น สมชาย ใจดี"
-            />
-          </div>
-
-          <div class="field">
-            <label for="reg-password">รหัสผ่าน (Password)</label>
-            <input
-              id="reg-password"
-              name="password"
-              type="password"
-              autocomplete="new-password"
-              placeholder="อย่างน้อย 6 ตัวอักษร"
-              minlength="6"
-              required
-            />
-          </div>
-
-          <button type="submit" class="btn btn-primary" id="register-submit">
-            สมัครสมาชิกผู้ใช้ทั่วไป
-          </button>
-        </form>
       </div>
     </section>

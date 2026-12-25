@@ -30,6 +30,9 @@ function activateNavigation(user) {
   menu.setAttribute('aria-expanded', 'false');
   const links = document.createElement('div');
   menu.onclick = () => menu.setAttribute('aria-expanded', String(links.classList.toggle('open')));
+  document.addEventListener('click', event => {
+    if (links.classList.contains('open') && !nav.contains(event.target)) menu.click();
+  });
   pages.forEach((page, index) => {
     if (page.dataset.page.endsWith("/profile")) return;
     if (page.dataset.page === '/staff/audit' && !user.is_coordinator) return;

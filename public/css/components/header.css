@@ -5,12 +5,38 @@
   justify-content: space-between;
   gap: 1rem;
   flex-wrap: wrap;
+  background: linear-gradient(135deg, #ffffff 40%, #f2fbfa 100%);
+  overflow: hidden;
+}
+
+.topbar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(420px 160px at 0% 0%, rgba(20, 184, 166, 0.14), transparent 70%);
+}
+
+.topbar::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, #14b8a6, #0ea5e9);
+}
+
+.topbar > * {
+  position: relative;
 }
 
 .topbar-user {
   display: flex;
   align-items: center;
   gap: 0.9rem;
+  min-width: 0;
+  padding-left: 0.35rem;
 }
 
 .topbar-title-row {
@@ -23,53 +49,70 @@
 .topbar-actions {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.6rem;
   flex-wrap: wrap;
 }
 
 .avatar {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #3b82f6, #06b6d4);
+  width: 50px;
+  height: 50px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #14b8a6, #0ea5e9 55%, #6366f1);
+  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.25rem;
+  font-size: 1.3rem;
   font-weight: 700;
   flex-shrink: 0;
+  box-shadow: 0 10px 22px -12px rgba(13, 148, 136, 0.6);
 }
 
 .username-tag {
-  font-size: 0.83rem;
+  font-size: 0.85rem;
   color: var(--text-muted);
 }
 
 .role-pill {
-  padding: 0.22rem 0.6rem;
+  padding: 0.24rem 0.64rem;
   border-radius: 999px;
   font-size: 0.72rem;
-  font-weight: 600;
-  background: rgba(59, 130, 246, 0.18);
-  color: #93c5fd;
-  border: 1px solid rgba(59, 130, 246, 0.35);
+  font-weight: 700;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
 }
 
 .role-staff {
-  background: rgba(16, 185, 129, 0.18);
-  color: #6ee7b7;
-  border-color: rgba(16, 185, 129, 0.35);
+  background: #ecfdf5;
+  color: #047857;
+  border-color: #a7f3d0;
+}
+
+.btn-duty {
+  box-shadow: none;
 }
 
 .btn-duty.on-duty {
-  background: rgba(34, 197, 94, 0.2);
-  color: #86efac;
-  border: 1px solid rgba(34, 197, 94, 0.45);
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+  box-shadow: none;
+}
+
+.btn-duty.on-duty:hover:not(:disabled) {
+  background: #d1fae5;
+  border-color: #6ee7b7;
 }
 
 .btn-duty.off-duty {
-  background: rgba(245, 158, 11, 0.16);
-  color: #fcd34d;
-  border: 1px solid rgba(245, 158, 11, 0.4);
+  background: #fffbeb;
+  color: #b45309;
+  border: 1px solid #fde68a;
+  box-shadow: none;
 }
 
+.btn-duty.off-duty:hover:not(:disabled) {
+  background: #fef3c7;
+  border-color: #fcd34d;
+}

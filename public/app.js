@@ -1465,6 +1465,10 @@ caseModal.addEventListener('click', (e) => {
   if (e.target === caseModal) closeCaseModal();
 });
 
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !caseModal.classList.contains('hidden')) closeCaseModal();
+});
+
 contactNoteInput.addEventListener('input', () => {
   contactNoteCounter.textContent = `(${contactNoteInput.value.length}/500)`;
 });

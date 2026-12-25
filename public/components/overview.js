@@ -39,7 +39,7 @@ function renderOverview({ date, summary, workload }) {
     }
   }
   document.querySelector('.risk-ring').style.background = total
-    ? 'conic-gradient(' + stops.join(', ') + ')' : '#32465d';
+    ? 'conic-gradient(' + stops.join(', ') + ')' : '#e2e8f0';
 
   const daily = summary.daily;
   document.getElementById('overview-daily-total').textContent = daily.total + ' เคส';
