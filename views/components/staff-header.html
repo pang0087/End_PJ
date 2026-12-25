@@ -1,0 +1,27 @@
+      <header class="topbar card">
+        <div class="topbar-user">
+          <div class="avatar" id="staff-avatar">U</div>
+          <div>
+            <div class="topbar-title-row">
+              <h2 id="staff-display-name">เจ้าหน้าที่ทดสอบ</h2>
+              <span class="role-pill role-staff" id="staff-role-pill">ผู้ดูแลระบบ</span>
+            </div>
+            <p class="username-tag" id="staff-username">@usertest</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <span id="staff-realtime-pill" class="realtime-pill">เรียลไทม์: กำลังเชื่อมต่อ...</span>
+          <button type="button" id="my-duty-toggle-btn" class="btn btn-duty on-duty">
+            สถานะเวรของฉัน: เข้าเวรอยู่
+          </button>
+          <button type="button" id="staff-logout-btn" class="btn btn-danger-outline">
+            ออกจากระบบ
+          </button>
+        </div>
+      </header>
+
+      <div id="staff-alert" class="alert hidden" role="alert"></div>
+
+      <!-- Critical Operational Warnings (No On-Duty Staff / Off-Duty Kept Cases) -->
+      <div id="dashboard-warnings" class="warnings-stack hidden"></div>

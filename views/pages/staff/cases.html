@@ -1,0 +1,79 @@
+
+      <!-- Filtered Table KPI Summary -->
+      <section class="kpi-grid" id="kpi-grid">
+        <div class="card kpi-card">
+          <span class="kpi-label">รายการที่แสดงในตาราง</span>
+          <strong class="kpi-value" id="kpi-total">0</strong>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">รอจัดสรร (Pending)</span>
+          <strong class="kpi-value text-warn" id="kpi-pending">0</strong>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">กลุ่ม A ยังเปิด / เลยกำหนด</span>
+          <strong class="kpi-value text-danger" id="kpi-high">0 / 0</strong>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">ปิดเคสแล้ว (ตามตัวกรอง)</span>
+          <strong class="kpi-value text-ok" id="kpi-med-low">0</strong>
+        </div>
+      </section>
+
+      <!-- Case List & Management -->
+      <section class="card panel">
+        <div class="panel-header wrap-header">
+          <div>
+            <h3>รายการเคส</h3>
+            <p class="muted-text" id="case-table-subtitle">เรียงตามกลุ่มความเร่งด่วน A → B → C และกำหนดติดต่อที่ใกล้ที่สุด</p>
+          </div>
+          <div class="filters-row">
+            <select id="filter-date-mode">
+              <option value="selected" selected>เฉพาะวันที่เลือก</option>
+              <option value="all">ทุกวันที่</option>
+            </select>
+            <select id="filter-group">
+              <option value="all">ทุกกลุ่ม (A/B/C)</option>
+              <option value="A">กลุ่ม A (ด่วน)</option>
+              <option value="B">กลุ่ม B</option>
+              <option value="C">กลุ่ม C</option>
+            </select>
+            <select id="filter-status">
+              <option value="all">ทุกสถานะ</option>
+              <option value="todo">ยังไม่ปิดเคส</option>
+              <option value="pending">รอจัดสรร</option>
+              <option value="recorded">บันทึกไว้ (กลุ่ม C)</option>
+              <option value="assigned">มอบหมายแล้ว</option>
+              <option value="in_progress">กำลังดำเนินการ</option>
+              <option value="referred">ส่งต่อ</option>
+              <option value="unreachable">ติดต่อไม่ได้</option>
+              <option value="closed">ปิดเคสแล้ว</option>
+            </select>
+            <select id="filter-overdue">
+              <option value="all">ทุกกำหนดเวลา</option>
+              <option value="true">เฉพาะเลยกำหนด</option>
+            </select>
+            <select id="filter-staff">
+              <option value="all">ทุกเคสที่เห็นได้</option>
+              <option value="mine">เฉพาะเคสของฉัน</option>
+              <option value="unassigned">คิวรอจัดสรร</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="case-table">
+            <thead>
+              <tr>
+                <th>รหัสเคส</th>
+                <th>ผู้รับการประเมิน / เบอร์</th>
+                <th>กลุ่ม / คะแนน</th>
+                <th>กำหนดติดต่อ</th>
+                <th>การติดต่อ</th>
+                <th>ผู้รับผิดชอบ</th>
+                <th>สถานะ / จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="cases-tbody"></tbody>
+          </table>
+        </div>
+      </section>

@@ -46,7 +46,7 @@ const dailySettingMeta = document.getElementById('daily-setting-meta');
 const dailyHistoryList = document.getElementById('daily-history-list');
 const simulateForm = document.getElementById('simulate-form');
 const rosterDateLabel = document.getElementById('roster-date-label');
-const staffRosterGrid = document.getElementById('staff-roster-grid');
+
 const toggleAddStaffBtn = document.getElementById('toggle-add-staff-btn');
 const addStaffForm = document.getElementById('add-staff-form');
 const casesTbody = document.getElementById('cases-tbody');
@@ -362,6 +362,10 @@ function connectRealtimeStream() {
 // ==================== View Routing ====================
 
 function showAuthView() {
+  auditPage = 1;
+  auditRequest++;
+  resetRoster();
+  resetNavigation();
   state.user = null;
   disconnectRealtimeStream();
   closeCaseModal();
@@ -373,6 +377,7 @@ function showAuthView() {
 async function enterAuthenticatedView(user) {
   state.user = user;
   authView.classList.add('hidden');
+  activateNavigation(user);
 
   if (user.role === 'staff') {
     citizenView.classList.add('hidden');
@@ -457,9 +462,6 @@ async function refreshStaffDashboard() {
       apiJson(`/api/cases/my-today?date=${encodeURIComponent(date)}`),
       apiJson(`/api/cases?${params.toString()}`),
     ];
-    if (state.user && state.user.is_coordinator) {
-      requests.push(apiJson('/api/audit-logs?limit=40'));
-    }
 
     const [
       meRes,
@@ -468,7 +470,7 @@ async function refreshStaffDashboard() {
       dashRes,
       myTodayRes,
       casesRes,
-      auditRes,
+
     ] = await Promise.all(requests);
 
     state.user = meRes.user;
@@ -481,10 +483,11 @@ async function refreshStaffDashboard() {
     state.myTodayCases = myTodayRes.cases || [];
     state.cases = casesRes.cases || [];
     state.caseSummary = casesRes.summary || {};
-    state.auditLogs = auditRes ? auditRes.logs || [] : [];
+
 
     renderStaffHeader();
     renderDashboardSummaryAndWarnings();
+    renderOverview(dashRes);
     renderMyTodayPanel();
     renderDailySetting();
     renderStaffRoster();
@@ -492,7 +495,7 @@ async function refreshStaffDashboard() {
     renderFilterStaffOptions();
     renderCasesTable();
     if (state.user.is_coordinator) {
-      renderAuditLogs();
+      loadAuditPage(auditPage);
     }
   } catch (err) {
     showAlert(staffAlert, err.message, 'error');
@@ -673,69 +676,6 @@ function renderDailySetting() {
       await refreshStaffDashboard();
     });
     dailyHistoryList.appendChild(btn);
-  }
-}
-
-function renderStaffRoster() {
-  staffRosterGrid.textContent = '';
-  const maxOpen = Math.max(
-    1,
-    ...state.staffList.map((s) => Number(s.active_case_count) || 0)
-  );
-  const isCoord = Boolean(state.user && state.user.is_coordinator);
-
-  for (const staff of state.staffList) {
-    const card = document.createElement('div');
-    card.className = `roster-card ${staff.is_on_duty ? 'is-on-duty' : ''}`;
-
-    const top = document.createElement('div');
-    top.className = 'roster-top';
-
-    const info = document.createElement('div');
-    const nameEl = document.createElement('div');
-    nameEl.className = 'roster-name';
-    nameEl.textContent = `${staff.display_name}${staff.is_coordinator ? ' (ผู้ดูแล)' : ''}`;
-    const userEl = document.createElement('div');
-    userEl.className = 'username-tag';
-    userEl.textContent = `@${staff.username}`;
-    info.appendChild(nameEl);
-    info.appendChild(userEl);
-
-    const canToggleDuty = isCoord || staff.id === state.user.id;
-    const dutyBtn = document.createElement('button');
-    dutyBtn.type = 'button';
-    dutyBtn.className = `btn btn-sm ${staff.is_on_duty ? 'btn-duty on-duty' : 'btn-duty off-duty'}`;
-    dutyBtn.textContent = staff.is_on_duty ? 'เข้าเวร' : 'ออกเวร';
-    dutyBtn.disabled = !canToggleDuty;
-    if (canToggleDuty) {
-      dutyBtn.addEventListener('click', () =>
-        toggleStaffDuty(staff.id, !staff.is_on_duty)
-      );
-    }
-
-    top.appendChild(info);
-    top.appendChild(dutyBtn);
-
-    const stats = document.createElement('div');
-    stats.className = 'roster-stats';
-    const openSpan = document.createElement('span');
-    openSpan.textContent = `เปิดในมือ: ${staff.active_case_count} เคส`;
-    const dailySpan = document.createElement('span');
-    dailySpan.textContent = `วันนี้ ${staff.daily_case_count} (ปิด ${staff.daily_closed_count ?? 0})`;
-    stats.appendChild(openSpan);
-    stats.appendChild(dailySpan);
-
-    const bar = document.createElement('div');
-    bar.className = 'load-bar';
-    const fill = document.createElement('div');
-    fill.className = 'load-bar-fill';
-    fill.style.width = `${Math.round((staff.active_case_count / maxOpen) * 100)}%`;
-    bar.appendChild(fill);
-
-    card.appendChild(top);
-    card.appendChild(stats);
-    card.appendChild(bar);
-    staffRosterGrid.appendChild(card);
   }
 }
 
@@ -941,6 +881,30 @@ function renderCasesTable() {
     tr.appendChild(tdAssigned);
     tr.appendChild(tdActions);
     casesTbody.appendChild(tr);
+  }
+}
+
+let auditPage = 1;
+let auditRequest = 0;
+
+async function loadAuditPage(page) {
+  const request = ++auditRequest;
+  const pages = document.getElementById('audit-pages');
+  const count = document.getElementById('audit-count');
+  try {
+    const result = await apiJson('/api/audit-logs?limit=' + pageSize + '&page=' + page);
+    if (request !== auditRequest || !state.user?.is_coordinator) return;
+    auditPage = result.page;
+    state.auditLogs = result.logs;
+    renderAuditLogs();
+    const start = (auditPage - 1) * pageSize;
+    count.textContent = (result.logs.length ? (start + 1) + '–' + (start + result.logs.length) : '0') +
+      ' จาก ' + result.total + ' รายการ';
+    const restoreFocus = pages.contains(document.activeElement);
+    renderPagination(pages, result.total, auditPage, loadAuditPage);
+    if (restoreFocus) pages.querySelector('[aria-current]')?.focus();
+  } catch (error) {
+    if (request === auditRequest) count.textContent = error.message;
   }
 }
 
@@ -1490,10 +1454,10 @@ focusMyCasesBtn.addEventListener('click', async () => {
   filterStaff.value = 'mine';
   filterStatus.value = 'todo';
   await refreshStaffDashboard();
-  casesTbody.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  navigateTo('/staff/cases');
 });
 
-refreshAuditBtn.addEventListener('click', () => refreshStaffDashboard());
+refreshAuditBtn.addEventListener('click', () => loadAuditPage(1));
 
 // Modal Listeners
 closeModalBtn.addEventListener('click', closeCaseModal);

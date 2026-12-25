@@ -1,0 +1,11 @@
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 16px;
+}
+.pagination:empty { display: none; }
+.pagination button { min-width: 42px; padding: 8px 12px; }
+.pagination [aria-current] { background: #0f766e; color: white; }

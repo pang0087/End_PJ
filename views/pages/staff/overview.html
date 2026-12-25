@@ -1,0 +1,56 @@
+
+      <header class="overview-heading">
+        <h2>ภาพรวมการดูแล</h2>
+        <span class="muted-text" id="overview-scope"></span>
+      </header>
+      <section class="kpi-grid" id="dashboard-kpi-grid">
+        <div class="card kpi-card">
+          <span class="kpi-label">เคสรอแจก (คิวทั้งหมด)</span>
+          <strong class="kpi-value text-warn" id="dash-pending">0</strong>
+          <span class="kpi-sub" id="dash-pending-a">กลุ่ม A รอแจก: 0</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">เคสเลยกำหนดติดต่อ</span>
+          <strong class="kpi-value text-danger" id="dash-overdue">0</strong>
+          <span class="kpi-sub">ยังไม่ปิด • เลยกำหนด • ยังไม่ติดต่อได้</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">กลุ่ม A ที่ยังเปิดอยู่</span>
+          <strong class="kpi-value text-danger" id="dash-open-a">0</strong>
+          <span class="kpi-sub">กำหนดติดต่อภายใน 2 วัน</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">เจ้าหน้าที่เข้าเวรขณะนี้</span>
+          <strong class="kpi-value text-ok" id="dash-onduty">0</strong>
+          <span class="kpi-sub" id="dash-offduty-kept">เคสค้างคนออกเวร: 0</span>
+        </div>
+      </section>
+
+<div class="overview-grid">
+  <section class="card overview-panel">
+    <h3>ระดับความเสี่ยง</h3>
+    <p class="muted-text">ทุกวัน · รวมเคสที่ปิดแล้วและเคสจำลอง</p>
+    <div class="risk-layout">
+      <div class="risk-ring" aria-hidden="true">
+        <div><strong id="risk-total">0</strong>เคส</div>
+      </div>
+      <ul class="risk-legend" aria-label="จำนวนเคสตามระดับความเสี่ยง"></ul>
+    </div>
+  </section>
+  <section class="card overview-panel">
+    <div class="overview-heading">
+      <h3>สถานะเคสรายวัน</h3>
+      <input type="date" id="overview-date" aria-label="วันที่ดูสถานะเคส">
+    </div>
+    <p class="muted-text">นับตามวันที่ของเคส รวมเคสจำลอง · <strong id="overview-daily-total"></strong></p>
+    <ul class="overview-bars" id="daily-status"></ul>
+  </section>
+  <section class="card overview-panel overview-team coordinator-only">
+    <div class="overview-heading">
+      <h3>ภาระงานของทีม</h3>
+      <button type="button" class="btn btn-ghost" id="overview-roster">ดูเจ้าหน้าที่ทั้งหมด</button>
+    </div>
+    <p class="muted-text">เจ้าหน้าที่ที่มีเคสเปิดมากที่สุด 5 คน · ทุกวัน</p>
+    <ul class="overview-bars" id="overview-workload"></ul>
+  </section>
+</div>

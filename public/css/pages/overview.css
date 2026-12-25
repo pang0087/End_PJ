@@ -1,0 +1,79 @@
+﻿.overview-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.overview-heading h2 { font-size: 1.4rem; }
+#dashboard-kpi-grid .kpi-label { font-size: .95rem; }
+#dashboard-kpi-grid .kpi-value { font-size: 1.9rem; }
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.overview-team { grid-column: 1 / -1; }
+.overview-panel h3 { font-size: 1.12rem; }
+.overview-panel .muted-text { margin-top: 4px; }
+.overview-heading input {
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 9px;
+  padding: 8px 10px;
+  color: inherit;
+  font-size: .95rem;
+}
+.risk-layout {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin: 24px 0 8px;
+}
+.risk-ring {
+  width: min(190px, 100%);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.risk-ring div {
+  width: 72%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--card-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+}
+.risk-ring strong { color: var(--text-main); font-size: 2rem; line-height: 1.3; }
+.risk-legend, .overview-bars { list-style: none; }
+.risk-legend { flex: 1 1 220px; }
+.risk-legend li, .overview-bars li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: .95rem;
+  margin: 14px 0;
+}
+.risk-legend span { width: 12px; height: 12px; border-radius: 50%; }
+.risk-legend strong, .overview-bars strong { margin-left: auto; white-space: nowrap; }
+.overview-bars li { flex-wrap: wrap; row-gap: 4px; }
+.overview-bars meter { width: 100%; height: 14px; }
+.overview-bars meter::-webkit-meter-bar { background: #32465d; border: none; }
+.overview-bars meter::-webkit-meter-optimum-value { background: #48cda3; }
+.overview-bars meter::-moz-meter-bar { background: #48cda3; }
+@media (max-width: 900px) {
+  .overview-grid { grid-template-columns: 1fr; }
+  #dashboard-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 440px) {
+  #dashboard-kpi-grid .kpi-card { padding: 12px; }
+  #dashboard-kpi-grid .kpi-label { font-size: .85rem; }
+}

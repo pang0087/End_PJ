@@ -1,0 +1,47 @@
+
+      <!-- Staff Duty & Workload Roster -->
+      <section class="card panel">
+        <div class="panel-header">
+          <div>
+            <h3>ภาระงานและสถานะเวร · <span id="roster-date-label">-</span></h3>
+            <p class="muted-text">แถบภาระงานเทียบกับจำนวนเคสเปิดสูงสุดในทีม</p>
+          </div>
+          <button type="button" id="toggle-add-staff-btn" class="btn btn-ghost coordinator-only">
+            + เพิ่มเจ้าหน้าที่ทดสอบ
+          </button>
+        </div>
+
+        <form id="add-staff-form" class="add-staff-bar hidden coordinator-only">
+          <input type="text" id="new-staff-username" placeholder="username (เช่น staff04)" minlength="3" required />
+          <input type="text" id="new-staff-name" placeholder="ชื่อเจ้าหน้าที่" required />
+          <label class="checkbox-inline">
+            <input type="checkbox" id="new-staff-onduty" checked />
+            เข้าเวรทันที
+          </label>
+          <button type="submit" class="btn btn-primary btn-sm">บันทึก</button>
+        </form>
+
+        <div class="roster-tools">
+  <input type="search" id="roster-search" placeholder="ค้นหาชื่อหรือชื่อผู้ใช้" aria-label="ค้นหาเจ้าหน้าที่">
+  <select id="roster-filter" aria-label="กรองสถานะเวร">
+    <option value="all">ทุกสถานะ</option>
+    <option value="on">เข้าเวร</option>
+    <option value="off">ออกเวร</option>
+  </select>
+  <span id="roster-count" aria-live="polite"></span>
+</div>
+<div class="roster-bulk coordinator-only hidden">
+  <span id="roster-selected"></span>
+  <button class="btn btn-secondary" type="button" data-duty="on">เข้าเวรพร้อมกัน</button>
+  <button class="btn btn-ghost" type="button" data-duty="off">ออกเวรพร้อมกัน</button>
+</div>
+<div class="roster-feedback" role="status"></div>
+<table class="roster-table">
+  <thead><tr>
+    <th class="coordinator-only"><input type="checkbox" id="roster-all" aria-label="เลือกทั้งหมดที่แสดง"></th>
+    <th>เจ้าหน้าที่</th><th>บทบาท</th><th>เคสเปิด</th><th>วันนี้ / ปิดแล้ว</th><th>สถานะเวร</th>
+  </tr></thead>
+  <tbody id="staff-roster-grid"></tbody>
+</table>
+<nav class="pagination roster-pages" aria-label="หน้ารายชื่อเจ้าหน้าที่"></nav>
+      </section>

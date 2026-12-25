@@ -83,6 +83,18 @@ const SIMULATED_NAMES = [
 ];
 
 app.use(express.json());
+const { readFileSync } = require('node:fs');
+const viewsDirectory = path.join(__dirname, 'views');
+const layout = readFileSync(path.join(viewsDirectory, 'layout.html'), 'utf8');
+const applicationPage = layout.replace(/<!-- include:([\w/-]+) -->/g, (_, name) =>
+  readFileSync(path.join(viewsDirectory, name + '.html'), 'utf8')
+);
+
+app.get(['/', '/index.html', '/login', '/staff/:page', '/citizen/:page'], (_req, res) => {
+  res.type('html').send(applicationPage);
+});
+
+app.use('/fonts/sarabun', express.static(path.join(__dirname, 'node_modules', '@fontsource', 'sarabun', 'files')));
 app.use(express.static(path.join(__dirname, 'public')));
 
 // ==================== Real-time SSE Hub ====================
@@ -867,6 +879,46 @@ app.post('/api/logout', (req, res) => {
   return res.json({ message: 'ออกจากระบบสำเร็จ' });
 });
 
+db.exec(`CREATE TABLE IF NOT EXISTS profile_avatars (
+  user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  image BLOB NOT NULL
+)`);
+
+app.get('/api/profile', requireAuth, (req, res) => {
+  const user = req.auth.user;
+  const staff = user.role === 'staff';
+  const cases = db.prepare(staff
+    ? 'SELECT case_code, case_date, status FROM cases WHERE assigned_staff_id = ? ORDER BY id DESC'
+    : 'SELECT case_code, case_date, status, risk_label FROM cases WHERE citizen_user_id = ? ORDER BY id DESC'
+  ).all(user.id);
+  const contacts = staff ? db.prepare(`
+    SELECT c.case_code, cc.contacted_at, cc.outcome
+    FROM case_contacts cc JOIN cases c ON c.id = cc.case_id
+    WHERE cc.staff_id = ? ORDER BY cc.id DESC
+  `).all(user.id) : [];
+  res.set('Cache-Control', 'private, no-store').json({ user, cases, contacts });
+});
+
+app.get('/api/profile/avatar', requireAuth, (req, res) => {
+  const row = db.prepare('SELECT image FROM profile_avatars WHERE user_id = ?').get(req.auth.user.id);
+  res.set('Cache-Control', 'private, no-store');
+  if (!row) return res.sendStatus(404);
+  res.set('X-Content-Type-Options', 'nosniff').type('image/jpeg').send(Buffer.from(row.image));
+});
+
+app.put('/api/profile/avatar', requireAuth, express.raw({ type: 'image/jpeg', limit: '256kb' }), (req, res) => {
+  const image = req.body;
+  if (!Buffer.isBuffer(image) || image.length < 4 || image[0] !== 255 || image[1] !== 216 ||
+      image[image.length - 2] !== 255 || image[image.length - 1] !== 217) {
+    return res.status(400).json({ error: 'รูปภาพไม่ถูกต้อง' });
+  }
+  db.prepare(`
+    INSERT INTO profile_avatars (user_id, image) VALUES (?, ?)
+    ON CONFLICT(user_id) DO UPDATE SET image = excluded.image
+  `).run(req.auth.user.id, image);
+  res.sendStatus(204);
+});
+
 app.get('/api/me', (req, res) => {
   const auth = getAuthenticatedUser(req);
   if (!auth) {
@@ -1088,23 +1140,28 @@ app.patch('/api/staff/:id/duty', requireStaff, (req, res) => {
     return res.status(404).json({ error: 'ไม่พบข้อมูลเจ้าหน้าที่' });
   }
 
-  const today = getLocalDateString();
-  const txResult = withTransaction(() => {
-    db.prepare('UPDATE users SET is_on_duty = ? WHERE id = ?').run(
-      is_on_duty ? 1 : 0,
-      staffId
-    );
+  const result = withTransaction(() => {
+    setDutyStatus(staffId, is_on_duty);
+    return collectDutyResult(staffId, is_on_duty, req.auth.user, true);
+  });
+  return res.json(reportDutyChange(staffId, is_on_duty, result));
+});
 
-    const todaySetting = getDailySetting(today);
+function setDutyStatus(staffId, isOnDuty) {
+  db.prepare('UPDATE users SET is_on_duty = ? WHERE id = ?').run(isOnDuty ? 1 : 0, staffId);
+}
+
+function collectDutyResult(staffId, is_on_duty, actor, distribute) {
+    const todaySetting = getDailySetting(getLocalDateString());
     let distributedCases = [];
     let keptCases = [];
     let noOnDuty = false;
 
     if (is_on_duty) {
       // Trigger 2: clocking on duty distributes pending queue across ALL dates if today's switch is ON
-      if (todaySetting.auto_assign_enabled) {
+      if (distribute && todaySetting.auto_assign_enabled) {
         const dist = distributePendingCasesInTx({
-          actor: req.auth.user,
+          actor: actor,
           trigger: 'staff_clock_on',
         });
         distributedCases = dist.distributed;
@@ -1134,7 +1191,7 @@ app.patch('/api/staff/:id/duty', requireStaff, (req, res) => {
       .get();
 
     writeAuditLog({
-      user: req.auth.user,
+      user: actor,
       action: 'toggle_duty',
       targetType: 'user',
       targetId: staffId,
@@ -1153,8 +1210,8 @@ app.patch('/api/staff/:id/duty', requireStaff, (req, res) => {
       noOnDuty: onDutyCountRow.cnt === 0 || noOnDuty,
       todayAutoEnabled: todaySetting.auto_assign_enabled,
     };
-  });
-
+}
+function reportDutyChange(staffId, is_on_duty, txResult) {
   let message = is_on_duty
     ? `${txResult.updated.display_name} เข้าเวรแล้ว`
     : `${txResult.updated.display_name} ออกเวรแล้ว`;
@@ -1193,7 +1250,7 @@ app.patch('/api/staff/:id/duty', requireStaff, (req, res) => {
     })),
   });
 
-  return res.json({
+  return {
     message,
     warning,
     staff: serializeUser(txResult.updated),
@@ -1201,6 +1258,31 @@ app.patch('/api/staff/:id/duty', requireStaff, (req, res) => {
     distributedCases: txResult.distributedCases,
     keptCases: txResult.keptCases,
     noOnDuty: txResult.noOnDuty,
+  };
+}
+
+app.patch('/api/staff/bulk-duty', requireCoordinator, (req, res) => {
+  const { ids, is_on_duty } = req.body || {};
+  if (!Array.isArray(ids) || !ids.length || ids.length > 500 ||
+      ids.some(id => !Number.isSafeInteger(id) || id < 1) ||
+      new Set(ids).size !== ids.length || typeof is_on_duty !== 'boolean') {
+    return res.status(400).json({ error: 'กรุณาตรวจสอบรายชื่อและสถานะเวร' });
+  }
+  const results = withTransaction(() => {
+    const lookup = db.prepare("SELECT is_on_duty FROM users WHERE id = ? AND role = 'staff'");
+    const staff = ids.map(id => lookup.get(id));
+    if (staff.some(row => !row)) return null;
+    const changes = ids.filter((id, index) => Boolean(staff[index].is_on_duty) !== is_on_duty);
+    for (const id of changes) setDutyStatus(id, is_on_duty);
+    return changes.map((id, index) => ({
+      id, result: collectDutyResult(id, is_on_duty, req.auth.user, index === 0)
+    }));
+  });
+  if (!results) return res.status(404).json({ error: 'ไม่พบเจ้าหน้าที่บางราย' });
+  const updates = results.map(({ id, result }) => reportDutyChange(id, is_on_duty, result));
+  res.json({
+    message: 'เปลี่ยนสถานะเวร ' + updates.length + ' คน',
+    warning: updates.map(update => update.warning).filter(Boolean).join(' · ')
   });
 });
 
@@ -1719,6 +1801,18 @@ app.get('/api/dashboard/summary', requireStaff, (req, res) => {
           (c.status === 'pending' && c.assigned_staff_id === null)
       );
 
+  const riskCounts = { high: 0, medium: 0, low: 0 };
+  const daily = { total: 0, closed: 0, recorded: 0, pending: 0, active: 0 };
+  for (const item of visibleCases) {
+    if (Object.hasOwn(riskCounts, item.risk_level)) riskCounts[item.risk_level]++;
+    if (item.case_date !== targetDate) continue;
+    daily.total++;
+    if (item.status === 'closed') daily.closed++;
+    else if (item.status === 'recorded') daily.recorded++;
+    else if (item.status === 'pending') daily.pending++;
+    else daily.active++;
+  }
+
   const pendingCases = allCases.filter((c) => c.status === 'pending');
   const pendingGroupACases = pendingCases.filter((c) => c.urgency_group === 'A');
   const overdueCases = visibleCases.filter((c) => c.is_overdue);
@@ -1761,6 +1855,8 @@ app.get('/api/dashboard/summary', requireStaff, (req, res) => {
   return res.json({
     date: targetDate,
     summary: {
+      risk_counts: riskCounts,
+      daily,
       pending_count: pendingCases.length,
       pending_group_a_count: pendingGroupACases.length,
       overdue_count: overdueCases.length,
@@ -2186,16 +2282,22 @@ app.post('/api/cases/:id/contacts', requireStaff, (req, res) => {
 });
 
 app.get('/api/audit-logs', requireCoordinator, (req, res) => {
-  const limit = Math.min(Math.max(Number(req.query.limit) || 100, 1), 300);
+  const limit = Math.min(Math.max(Math.trunc(Number(req.query.limit)) || 100, 1), 300);
+  const requestedPage = Number(req.query.page ?? 1);
+  if (!Number.isSafeInteger(requestedPage) || requestedPage < 1) {
+    return res.status(400).json({ error: 'เลขหน้าไม่ถูกต้อง' });
+  }
+  const total = db.prepare('SELECT COUNT(*) AS total FROM audit_log').get().total;
+  const page = Math.min(requestedPage, Math.max(1, Math.ceil(total / limit)));
   const rows = db
     .prepare(
       `SELECT a.*, u.display_name
        FROM audit_log a
        LEFT JOIN users u ON u.id = a.user_id
        ORDER BY a.id DESC
-       LIMIT ?`
+       LIMIT ? OFFSET ?`
     )
-    .all(limit)
+    .all(limit, (page - 1) * limit)
     .map((r) => {
       let details = null;
       if (r.details_json) {
@@ -2218,7 +2320,7 @@ app.get('/api/audit-logs', requireCoordinator, (req, res) => {
       };
     });
 
-  return res.json({ logs: rows });
+  return res.json({ logs: rows, page, total, limit });
 });
 
 if (require.main === module) {

@@ -1,0 +1,36 @@
+        <section class="card panel">
+          <div class="panel-header">
+            <div>
+              <h3>แบบประเมินความเสี่ยง</h3>
+              <p class="muted-text">ตอบแบบประเมิน 5 ข้อ ระบบจะจัดกลุ่มความเร่งด่วน (A/B/C) และกำหนดเวลาติดต่อให้อัตโนมัติ</p>
+            </div>
+          </div>
+
+          <form id="assessment-form" class="form">
+            <div class="grid-2-compact">
+              <div class="field">
+                <label for="assess-name">ชื่อผู้ทำแบบประเมิน</label>
+                <input id="assess-name" type="text" required placeholder="ระบุชื่อผู้ทำแบบประเมิน" />
+              </div>
+              <div class="field">
+                <label for="assess-phone">เบอร์โทรศัพท์ติดต่อ (ตัวเลข 10 หลัก)</label>
+                <input
+                  id="assess-phone"
+                  type="tel"
+                  inputmode="numeric"
+                  pattern="\d{10}"
+                  maxlength="10"
+                  minlength="10"
+                  required
+                  placeholder="เช่น 0812345678"
+                />
+              </div>
+            </div>
+
+            <div id="questions-container" class="questions-list"></div>
+
+            <button type="submit" id="submit-assessment-btn" class="btn btn-primary">
+              ส่งแบบประเมินและดูผลลัพธ์
+            </button>
+          </form>
+        </section>

@@ -1,0 +1,37 @@
+
+      <!-- My Cases Today (Logged-in Officer Workload) -->
+      <section class="card panel my-today-card" id="my-today-panel">
+        <div class="panel-header wrap-header">
+          <div>
+            <h3>งานของฉันวันที่ <span id="my-today-date">-</span></h3>
+            <p class="muted-text">สรุปเคสที่ได้รับมอบหมายและเคสที่ยังต้องดำเนินการของคุณ (เรียงตามความเร่งด่วน A → B → C)</p>
+          </div>
+          <div class="my-today-header-actions">
+            <span class="status-badge badge-todo" id="my-today-todo-badge">ต้องทำ 0 เคส</span>
+            <button type="button" id="focus-my-cases-btn" class="btn btn-ghost btn-sm">
+              กรองตารางเป็นเคสของฉัน
+            </button>
+          </div>
+        </div>
+
+        <div class="my-today-stats">
+          <div class="my-stat-box highlight">
+            <span class="kpi-label">เคสที่ต้องทำวันนี้</span>
+            <strong class="kpi-value" id="my-stat-todo">0</strong>
+          </div>
+          <div class="my-stat-box">
+            <span class="kpi-label">ได้รับวันนี้ทั้งหมด</span>
+            <strong class="kpi-value" id="my-stat-total">0</strong>
+          </div>
+          <div class="my-stat-box">
+            <span class="kpi-label">ปิดเคสแล้ววันนี้</span>
+            <strong class="kpi-value text-ok" id="my-stat-closed">0</strong>
+          </div>
+          <div class="my-stat-box">
+            <span class="kpi-label">กลุ่ม A / เลยกำหนด</span>
+            <strong class="kpi-value text-danger" id="my-stat-high">0 / 0</strong>
+          </div>
+        </div>
+
+        <div id="my-today-list" class="my-today-list"></div>
+      </section>

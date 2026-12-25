@@ -1,0 +1,29 @@
+
+      <!-- Audit Log Panel (Coordinator Only) -->
+      <section class="card panel coordinator-only" id="audit-log-panel">
+        <div class="panel-header wrap-header">
+          <div>
+            <h3>บันทึกตรวจสอบการทำงาน (Audit Log)</h3>
+            <p class="muted-text">บันทึกทุกครั้งที่ดูเคส แจก โอน เปลี่ยนสถานะ ติดต่อ และเปลี่ยนเวร</p>
+          </div>
+          <button type="button" id="refresh-audit-btn" class="btn btn-ghost btn-sm">
+            รีเฟรช Log
+          </button>
+        </div>
+        <div class="table-wrap">
+          <table class="case-table audit-table">
+            <thead>
+              <tr>
+                <th>เวลา (UTC)</th>
+                <th>ผู้ดำเนินการ</th>
+                <th>กิจกรรม</th>
+                <th>เป้าหมาย</th>
+                <th>รายละเอียด</th>
+              </tr>
+            </thead>
+            <tbody id="audit-tbody"></tbody>
+          </table>
+        </div>
+        <p id="audit-count" class="muted-text" aria-live="polite"></p>
+        <nav class="pagination" id="audit-pages" aria-label="หน้าบันทึกตรวจสอบ"></nav>
+      </section>

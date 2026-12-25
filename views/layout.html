@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mental Health Check-in</title>
+  <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body>
+  <main class="page-shell">
+    <!-- ==================== Auth View ==================== -->
+    <!-- include:pages/login -->
+    <!-- ==================== Staff Dashboard View ==================== -->
+    <section id="staff-view" class="dashboard-container hidden">
+    <!-- include:components/staff-header -->
+    <div data-page="/staff/overview" hidden><!-- include:pages/staff/overview --></div>
+    <div data-page="/staff/my-work" hidden><!-- include:pages/staff/my-work --></div>
+    <div data-page="/staff/dispatch" hidden><!-- include:pages/staff/dispatch --></div>
+    <div data-page="/staff/roster" hidden><!-- include:pages/staff/roster --></div>
+    <div data-page="/staff/cases" hidden><!-- include:pages/staff/cases --></div>
+    <div data-page="/staff/audit" hidden><!-- include:pages/staff/audit --></div>
+    <div data-page="/staff/profile" hidden><!-- include:pages/profile --></div>
+    </section>
+    <!-- include:components/case-modal -->
+
+    <!-- ==================== Citizen Assessment View ==================== -->
+    <section id="citizen-view" class="citizen-container hidden">
+    <!-- include:components/citizen-header -->
+    <div data-page="/citizen/assessment" hidden><!-- include:pages/citizen/assessment --></div>
+    <div data-page="/citizen/history" hidden><!-- include:pages/citizen/history --></div>
+    <div data-page="/citizen/profile" hidden><!-- include:pages/profile --></div>
+    </section>
+  </main>
+
+  <div id="realtime-toast-stack" class="realtime-toast-stack" aria-live="polite"></div>
+
+  <script src="/components/profile.js"></script><script src="/components/navigation.js"></script><script src="/components/pagination.js"></script><script src="/components/roster.js"></script><script src="/components/overview.js"></script><script src="/app.js"></script>
+</body>
+</html>

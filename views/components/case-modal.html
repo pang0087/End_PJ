@@ -1,0 +1,122 @@
+
+    <!-- ==================== Case Detail & Contact Modal ==================== -->
+    <div id="case-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-case-title">
+      <div class="modal-card card">
+        <div class="panel-header">
+          <div>
+            <h3 id="modal-case-title">รายละเอียดเคส</h3>
+            <p class="muted-text" id="modal-case-subtitle">-</p>
+          </div>
+          <button type="button" id="close-modal-btn" class="btn btn-ghost btn-sm">ปิดหน้าต่าง</button>
+        </div>
+
+        <div id="modal-alert" class="alert hidden" role="alert"></div>
+
+        <!-- Case Metadata Grid -->
+        <div id="modal-case-info" class="modal-info-grid"></div>
+
+        <!-- Unreachable Suggestion Banner -->
+        <div id="modal-unreachable-banner" class="warning-banner hidden">
+          <div>
+            <strong>เสนอให้ตั้งสถานะ "ติดต่อไม่ได้" (Unreachable):</strong>
+            เคสนี้ไม่รับสายหรือเบอร์ผิดครบ 3 ครั้งแล้ว (ระบบจะไม่เปลี่ยนสถานะเองอัตโนมัติ)
+          </div>
+          <button type="button" id="modal-set-unreachable-btn" class="btn btn-warn-sm">
+            ตั้งเป็นติดต่อไม่ได้
+          </button>
+        </div>
+
+        <div class="modal-columns">
+          <!-- Contact Form + Status Update -->
+          <div class="modal-col">
+            <section class="subpanel" id="modal-contact-section">
+              <h4>บันทึกการติดต่อ</h4>
+              <form id="contact-form" class="form compact-form">
+                <div class="field">
+                  <label for="contact-outcome">ผลการติดต่อ</label>
+                  <select id="contact-outcome" required>
+                    <option value="ติดต่อได้">ติดต่อได้</option>
+                    <option value="ไม่รับสาย">ไม่รับสาย</option>
+                    <option value="เบอร์ผิด">เบอร์ผิด</option>
+                    <option value="ปฏิเสธ">ปฏิเสธ</option>
+                    <option value="อื่นๆ">อื่นๆ</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="contact-action">การดำเนินการ</label>
+                  <select id="contact-action" required>
+                    <option value="โทรติดตามให้คำปรึกษา">โทรติดตามให้คำปรึกษา</option>
+                    <option value="โทรติดตามไม่สำเร็จ">โทรติดตามไม่สำเร็จ</option>
+                    <option value="ส่งต่อหน่วยงานที่เกี่ยวข้อง">ส่งต่อหน่วยงานที่เกี่ยวข้อง (เปลี่ยนสถานะเป็นส่งต่อ)</option>
+                    <option value="นัดหมายติดตามซ้ำ">นัดหมายติดตามซ้ำ</option>
+                  </select>
+                </div>
+
+                <label class="checkbox-inline">
+                  <input type="checkbox" id="contact-refer" />
+                  ส่งต่อเคส (ตั้งสถานะเป็น "ส่งต่อ / referred")
+                </label>
+
+                <div class="field">
+                  <label for="contact-note">
+                    บันทึกเพิ่มเติม <span id="contact-note-counter" class="muted-text">(0/500)</span>
+                  </label>
+                  <textarea
+                    id="contact-note"
+                    rows="3"
+                    maxlength="500"
+                    placeholder="บันทึกรายละเอียดการสนทนาหรืออาการ (ไม่เกิน 500 ตัวอักษร)"
+                  ></textarea>
+                </div>
+
+                <button type="submit" id="contact-submit-btn" class="btn btn-primary">
+                  บันทึกการติดต่อ
+                </button>
+              </form>
+            </section>
+
+            <section class="subpanel" id="modal-status-section">
+              <h4>เปลี่ยนสถานะ / ปิดเคส</h4>
+              <form id="status-form" class="form compact-form">
+                <div class="field">
+                  <label for="modal-status-select">สถานะเคส</label>
+                  <select id="modal-status-select">
+                    <option value="assigned">มอบหมายแล้ว</option>
+                    <option value="in_progress">กำลังดำเนินการ</option>
+                    <option value="referred">ส่งต่อ</option>
+                    <option value="unreachable">ติดต่อไม่ได้</option>
+                    <option value="closed">ปิดเคส</option>
+                  </select>
+                </div>
+
+                <div class="field hidden" id="close-reason-wrap">
+                  <label for="modal-close-reason">เหตุผลในการปิดเคส (บังคับ)</label>
+                  <select id="modal-close-reason">
+                    <option value="">-- เลือกเหตุผล --</option>
+                    <option value="ดูแลแล้ว">ดูแลแล้ว (ต้องเคยติดต่อได้จริง ≥ 1 ครั้ง)</option>
+                    <option value="ส่งต่อหน่วยงานอื่นแล้ว">ส่งต่อหน่วยงานอื่นแล้ว</option>
+                    <option value="ติดต่อไม่ได้ครบเกณฑ์">ติดต่อไม่ได้ครบเกณฑ์</option>
+                    <option value="ผู้รับบริการปฏิเสธการดูแล">ผู้รับบริการปฏิเสธการดูแล</option>
+                    <option value="เคสซ้ำซ้อน / อื่นๆ">เคสซ้ำซ้อน / อื่นๆ</option>
+                  </select>
+                  <span id="close-reason-hint" class="meta-note"></span>
+                </div>
+
+                <button type="submit" id="status-submit-btn" class="btn btn-secondary">
+                  อัปเดตสถานะเคส
+                </button>
+              </form>
+            </section>
+          </div>
+
+          <!-- Contact History -->
+          <div class="modal-col">
+            <section class="subpanel full-height">
+              <h4>ประวัติการติดต่อ (<span id="modal-contacts-count">0</span> ครั้ง)</h4>
+              <div id="modal-contacts-list" class="contacts-history-list"></div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>

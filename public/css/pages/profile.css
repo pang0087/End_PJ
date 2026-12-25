@@ -1,0 +1,35 @@
+.profile-heading {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+.profile-account { margin: 0.4rem 0 1rem; }
+.profile-avatar {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #d8eee5;
+  color: #16483a;
+  width: 96px;
+  height: 96px;
+  flex-shrink: 0;
+  font-size: 2rem;
+  padding: 0;
+}
+.profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.profile ul { list-style: none; padding: 0; margin: 1rem 0 2rem; }
+.profile li { padding: 0.9rem 0; border-bottom: 1px solid var(--card-border); }
+.profile label { cursor: pointer; }
+.profile label:focus-within { outline: 2px solid currentColor; }
+@media (max-width: 420px) {
+  .profile-heading { flex-wrap: wrap; }
+}
+.profile-file {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+

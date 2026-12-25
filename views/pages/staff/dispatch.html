@@ -1,0 +1,80 @@
+
+      <!-- Control Center (Coordinator Controls) -->
+      <div class="grid-2" id="coordinator-controls">
+        <!-- Daily Auto-Assign Control -->
+        <section class="card panel">
+          <div class="panel-header">
+            <div>
+              <h3>ระบบจ่ายเคสอัตโนมัติรายวัน</h3>
+              <p class="muted-text">เปิด/ปิดระบบกระจายเคสอัตโนมัติแบบแมนวลในแต่ละวัน (เฉพาะผู้ดูแล)</p>
+            </div>
+            <span id="daily-mode-badge" class="status-badge badge-on">เปิดอัตโนมัติ</span>
+          </div>
+
+          <div class="daily-controls">
+            <div class="field inline-field">
+              <label for="selected-date">เลือกวันที่ดูข้อมูล / ตั้งค่า</label>
+              <input type="date" id="selected-date" />
+            </div>
+
+            <div class="toggle-actions coordinator-only">
+              <button type="button" id="toggle-daily-auto-btn" class="btn btn-primary">
+                ปิดระบบอัตโนมัติ (สลับเป็นแมนวล)
+              </button>
+              <button type="button" id="auto-distribute-btn" class="btn btn-secondary">
+                กระจายเคสที่ค้างอยู่ให้อัตโนมัติ
+              </button>
+            </div>
+          </div>
+
+          <p class="meta-note" id="daily-setting-meta">-</p>
+
+          <div class="day-pills-wrap">
+            <span class="mini-label">สถานะที่ตั้งค่าไว้ล่าสุด:</span>
+            <div id="daily-history-list" class="day-pills"></div>
+          </div>
+        </section>
+
+        <!-- Simulated Case Generator (Coordinator Only) -->
+        <section class="card panel coordinator-only" id="simulator-panel">
+          <div class="panel-header">
+            <div>
+              <h3>สร้างเคสจำลอง (Test Simulator)</h3>
+              <p class="muted-text">จำลองผลประเมินพร้อมเบอร์โทรปลอมเพื่อทดสอบการจ่ายเคส A/B/C</p>
+            </div>
+            <span class="status-badge badge-sim">โหมดจำลอง</span>
+          </div>
+
+          <form id="simulate-form" class="sim-form">
+            <div class="grid-2-compact">
+              <div class="field">
+                <label for="sim-count">จำนวนเคสจำลอง</label>
+                <select id="sim-count">
+                  <option value="1">1 เคส</option>
+                  <option value="3">3 เคส</option>
+                  <option value="5" selected>5 เคส</option>
+                  <option value="10">10 เคส</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="sim-risk">ระดับความเสี่ยง / กลุ่ม</label>
+                <select id="sim-risk">
+                  <option value="mixed" selected>คละกลุ่ม (A / B / C)</option>
+                  <option value="high">กลุ่ม A ด่วน (10-15 คะแนน)</option>
+                  <option value="medium">กลุ่ม B (5-9 คะแนน)</option>
+                  <option value="low">กลุ่ม C (0-4 คะแนน)</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" id="simulate-submit-btn" class="btn btn-primary">
+              + สร้างเคสจำลองในวันที่เลือก
+            </button>
+          </form>
+
+          <p class="meta-note">
+            * เมื่อระบบอัตโนมัติของวันนั้น <strong>เปิดอยู่</strong> เคสจำลองจะถูกเรียงกลุ่ม A → B → C
+            และจ่ายให้เจ้าหน้าที่ <strong>เข้าเวร</strong> ที่มีเคสเปิดในมือน้อยที่สุด
+          </p>
+        </section>
+      </div>
