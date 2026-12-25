@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local SQL Auth — เข้าสู่ระบบ</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <!-- Auth Card -->
+    <section id="auth-view" class="card">
+      <div class="card-header">
+        <div class="logo-badge">SQL</div>
+        <h1>ระบบยืนยันตัวตน</h1>
+        <p class="subtitle">เก็บข้อมูลผู้ใช้และเซสชันแบบ Local SQLite</p>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button id="tab-login" class="tab active" type="button" role="tab" aria-selected="true">
+          เข้าสู่ระบบ
+        </button>
+        <button id="tab-register" class="tab" type="button" role="tab" aria-selected="false">
+          สมัครสมาชิก
+        </button>
+      </div>
+
+      <div id="alert-box" class="alert hidden" role="alert"></div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="form">
+        <div class="field">
+          <label for="login-username">ชื่อผู้ใช้ (Username)</label>
+          <input
+            id="login-username"
+            name="username"
+            type="text"
+            autocomplete="username"
+            placeholder="เช่น usertest"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="login-password">รหัสผ่าน (Password)</label>
+          <input
+            id="login-password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            placeholder="กรอกรหัสผ่าน"
+            required
+          />
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="login-submit">
+          เข้าสู่ระบบ
+        </button>
+
+        <div class="demo-box">
+          <div class="demo-info">
+            <span class="demo-label">บัญชีทดสอบ (Seeded):</span>
+            <code>usertest</code> / <code>usertest123</code>
+          </div>
+          <button type="button" id="fill-demo-btn" class="btn btn-ghost">
+            กรอก usertest
+          </button>
+        </div>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="form hidden">
+        <div class="field">
+          <label for="reg-username">ชื่อผู้ใช้ (Username)</label>
+          <input
+            id="reg-username"
+            name="username"
+            type="text"
+            autocomplete="username"
+            placeholder="อย่างน้อย 3 ตัวอักษร"
+            minlength="3"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="reg-display-name">ชื่อที่แสดง (Display Name)</label>
+          <input
+            id="reg-display-name"
+            name="displayName"
+            type="text"
+            placeholder="เช่น Somchai"
+          />
+        </div>
+
+        <div class="field">
+          <label for="reg-password">รหัสผ่าน (Password)</label>
+          <input
+            id="reg-password"
+            name="password"
+            type="password"
+            autocomplete="new-password"
+            placeholder="อย่างน้อย 6 ตัวอักษร"
+            minlength="6"
+            required
+          />
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="register-submit">
+          สร้างบัญชีใหม่
+        </button>
+      </form>
+    </section>
+
+    <!-- Dashboard Card (Authenticated) -->
+    <section id="dashboard-view" class="card hidden">
+      <div class="profile-header">
+        <div class="avatar" id="user-avatar">U</div>
+        <div>
+          <h2 id="user-display-name">User Test</h2>
+          <p class="username-tag" id="user-username">@usertest</p>
+        </div>
+        <span class="role-pill" id="user-role">tester</span>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="info-label">สถานะ</span>
+          <span class="info-value status-ok">เข้าสู่ระบบแล้ว</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">ฐานข้อมูล</span>
+          <span class="info-value">Local SQLite</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">User ID</span>
+          <span class="info-value" id="user-id">#1</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">สร้างเมื่อ (UTC)</span>
+          <span class="info-value" id="user-created-at">-</span>
+        </div>
+      </div>
+
+      <button type="button" id="logout-btn" class="btn btn-danger">
+        ออกจากระบบ
+      </button>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
+
